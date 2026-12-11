@@ -1,14 +1,15 @@
-# Review B - Pair B reviews the tipping point of Pair C (analysis.md section 1): redo the equation by hand from configuration-table.csv lines 2 and 7
+# Review B - Pair B recomputes the tipping point of Pair C
 
-To fill in by the reviewers (a checklist with no findings is not a review). Push one commit before the review and one after.
+Item reviewed: [analysis.md](analysis.md), section 1, the tipping point between line 1 (gpt-oss-20b alone) and line 6 (routing rule), moving number E, and the second tipping point of the modified case. Commit reviewed: `58550df`.
 
 | Item | Content |
 |---|---|
-| Reviewers (names) | |
-| Item recomputed | |
-| How (command, hand computation, trace lines used) | |
-| Result obtained vs result in the file | |
-| Findings (what is wrong, missing or unclear) | |
-| Fixes made (file, commit) | |
+| Reviewers (names) | Grégoire LEGROS (Pair B) |
+| Item recomputed | E\* of tipping point 1 (0.00068 USD) and of tipping point 2 (8.00 USD) |
+| How | By hand from `td3/configuration-table.csv` lines 2 and 7 and `td3/modified-case-table.csv` lines 2 and 7, then with a short independent script on the tokens of `td1/traces-td1.csv` (20b: `traces-B.csv`; 120b on C02, C08, C09, C11: lines 12, 35, 41, 53) at the prices of `td3/day-prices.csv` lines 2 and 3. A = 2 USD. |
+| Computation | Tipping point 1: calls per question 0.000239535 (routing) - 0.000205363 (20b) = 0.000034172 USD; routing avoids 1 wrong of 20 and adds 0 abstentions. 1/20 x E = 0.000034172 + 0/20 x 2, so **E\* = 0.00068344 USD**. Tipping point 2 (120b withdrawn): routing calls 0.000149117 per question, 0 wrong and 4 abstentions of 20; 20b alone 0.000205363, 1 wrong and 0 abstentions. 0.000205363 + E/20 = 0.000149117 + 4/20 x 2, so **E\* = 7.99888 USD**. |
+| Result obtained vs result in the file | Same: analysis.md gives 0.00068 and 8.00, the script prints 0.000683 and 7.9989. Below E\* the first configuration (20b alone) is cheaper, above it the routing rule: direction checked. The Wilson bounds used next (16.1 % for 0 of 20, 23.6 % for 1 of 20) match the table of the assignment. |
+| Findings | 1. Tipping point 2 compares the routing rule **with** its check against 20b alone **without** a check, which is not allowed for a customer figure. With the check on both sides, 20b alone + check turns C02 into an abstention: 0 wrong, 1 abstention of 20, 0.00020536 + 1/20 x 2 = **0.1002 USD per question**, against 0.4001 for the routing rule. Both have 0 wrong, so E no longer separates them: with A as the moving number, 0.000205363 + A/20 = 0.000149117 + 4A/20 gives A\* = 0.000375 USD, so 20b + check is cheaper for any realistic abstention cost. analysis.md should say this, since it supports the "next step" of modified-case.md. 2. Tipping point 1 is very low (a fraction of a cent): analysis.md says so and explains why the decision does not depend on E. Correct. 3. Both configurations of tipping point 1 have different wrong counts (1 and 0), so E is a valid moving number, as the assignment requires. |
+| Fixes made (file, commit) | _see below_ |
 
-Checklist (Step 4): prices dated and sourced, the two updated prices are the day's; right + wrong + no answer = 20 on each line, cost divided by 20; conclusions limited to the 20 questions; the customer use case keeps a check, fallback included; line 6 matches the rule on each question; an abstention is not a detected error, and k is not the number of votes obtained.
+Checklist (Step 4): prices dated and sourced, the two updated prices are the day's: yes. Right + wrong + no answer = 20 on each line, cost divided by 20: yes. Conclusions limited to the 20 questions: yes (analysis.md section 3). The customer use case keeps a check, fallback included: yes in decision.md; see finding 1 for the comparison in the modified case. Line 6 matches the rule on each question: yes. An abstention is not a detected error, and k is not the number of votes obtained: yes.
