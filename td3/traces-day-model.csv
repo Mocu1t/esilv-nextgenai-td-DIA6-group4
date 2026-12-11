@@ -1,0 +1,21 @@
+cell_id,provider,model_requested,model_returned,case_id,question,prompt_sha256,sql,value,reference,verdict,verdict_detail,http_status,error,latency_ms,tokens_prompt,tokens_completion,tokens_reasoning,cost_native,attempts,date_utc,nature
+openrouter:inclusionai/ling-3.0-flash-sante:free:C01,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C01,,,,792800,792800,correct,,200,,,648,94,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C02,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C02,,,,590320,590320,correct,,200,,,633,150,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C03,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C03,,,,936350,936350,correct,,200,,,656,112,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C04,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C04,,,,2826250,2826250,correct,,200,,,649,94,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C05,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C05,,,,38480,38480,correct,,200,,,648,94,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C06,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C06,,,,0,0,correct,,200,,,648,94,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C07,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C07,,,,13970,13970,correct,,200,,,648,94,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C08,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C08,,,,605580,605580,correct,,200,,,633,150,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C09,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C09,,,,487980,487980,correct,,200,,,633,150,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C10,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C10,,,,558980,558980,correct,,200,,,623,106,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C11,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C11,,,,446690,446690,correct,,200,,,633,128,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C12,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C12,,,,1666490,1666490,correct,,200,,,615,58,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C13,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C13,,,,107740,107740,correct,,200,,,654,109,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C14,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C14,,,,0,0,correct,,200,,,656,112,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C15,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C15,,,,168680,168680,correct,,200,,,673,162,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C16,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C16,,,,376740,376740,correct,,200,,,638,126,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C17,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C17,,,,258180,258180,correct,,200,,,681,178,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C18,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C18,,,,25290,62480,incorrect,value differs,200,,,664,173,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C19,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C19,,,,0,1990,incorrect,value differs,200,,,677,249,0,0,1,,replay
+openrouter:inclusionai/ling-3.0-flash-sante:free:C20,openrouter,inclusionai/ling-3.0-flash-sante:free,inclusionai/ling-3.0-flash-sante:free,C20,,,,1106090,1106090,correct,,200,,,648,94,0,0,1,,replay
