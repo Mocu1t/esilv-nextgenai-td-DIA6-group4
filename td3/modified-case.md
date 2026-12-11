@@ -1,6 +1,6 @@
 # TD 3 - Step 5: modified case (gpt-oss-120b withdrawn)
 
-**The fact** ([modified-case-en.md](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/td3-day/modified-case-en.md), Friday 11/12/2026): the provider has withdrawn `openai/gpt-oss-120b`. Every call fails with HTTP 404, with no answer, no token and no cost. Prices of the day and the other models are unchanged. Our sub-group used this model in TD 1 (operator A), so it is the withdrawn model itself.
+**The fact** ([modified-case-en.md](modified-case-en.md), Friday 11/12/2026): the provider has withdrawn `openai/gpt-oss-120b`. Every call fails with HTTP 404, with no answer, no token and no cost. Prices of the day and the other models are unchanged. Our sub-group used this model in TD 1 (operator A), so it is the withdrawn model itself.
 
 How we apply it: one refused call (HTTP 404) per question sent to the 120b. It counts in `attempts` and `access_failures`, not in `known_usage_attempts`, and costs 0 because it has an HTTP status. The 404 lines are **simulated** from the case, with no network call. The quorums keep n = 3 and k = 2, and the 120b gives no vote. The routing rule applies its own fallback.
 

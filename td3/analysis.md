@@ -41,7 +41,7 @@ The intervals of lines 1 and 6 overlap widely (0.9 % to 23.6 % against 0 % to 16
 
 1. **The twenty questions are not independent and not drawn from real traffic.** They are variations on five families (period, age on a reference date, age at the order, product list, combinations), and several share the same age convention. One misunderstood convention produces correlated errors (C02, C08, C09, C11 for north and dots).
 2. **References exist only on this test bench.** In production there is no answer key. The deterministic check of the decision is the reference SQL here, so it is right by construction. In production it only covers question shapes with a validated template.
-3. **The day-model lines are replayed** (pilot run of 2026-09-25, `nature = replay`). They are not consumption of the day, they were not run with our prompt and parameters on our accounts, and the model has no endpoint today.
+3. **The day-model lines are replayed** (pilot run of 2026-09-25, `nature = replay`). They are not consumption of the day, and they were not run on our accounts or with our call parameters. The prompts are the same as ours (the 20 `prompt_sha256` match those of `td1/traces-td1.csv`). The model has no endpoint today, so the result cannot be reproduced.
 4. **Twenty questions give no general error rate, no permanent ranking and no error bound guaranteed by a quorum.** The TD 2 quorum reached a wrong consensus (C09: north and qwen both returned 0).
 5. **The routing rule is in-sample**: it was chosen on the same TD 1 traces it is scored on.
 6. **One run per model at temperature 0.** The second dots run disagreed with the first on 7 questions of 20 (TD 1): one run does not measure a model's variability.

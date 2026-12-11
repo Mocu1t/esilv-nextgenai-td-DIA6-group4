@@ -7,7 +7,8 @@ Assignment: [enonce-td3-en](https://storage.googleapis.com/docs.g.quanticfactory
 | File | Content | Pair |
 |---|---|---|
 | [day-prices.csv](day-prices.csv) | Dated prices of the day (file of the day, unchanged) | given |
-| [traces-day-model.csv](traces-day-model.csv) | Day model `inclusionai/ling-3.0-flash-sante:free`, 20 replay lines (file of the day, unchanged) | given |
+| [traces-day-model.csv](traces-day-model.csv), [.jsonl](traces-day-model.jsonl) | Day model `inclusionai/ling-3.0-flash-sante:free`, 20 replay lines (files of the day, unchanged) | given |
+| [modified-case-en.md](modified-case-en.md) | The modified case of the day (unchanged) | given |
 | [cd_td3.py](cd_td3.py) | Computes the table, the decision, the analysis, the vote decisions | A |
 | [configuration-table.csv](configuration-table.csv) | The configuration table, six lines (15:30 version, not modified afterwards) | A |
 | [decision.md](decision.md) | Use case, cost of an error and of an abstention, decision | B |
