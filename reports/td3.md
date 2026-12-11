@@ -34,9 +34,9 @@ See [analysis.md, section 3](../td3/analysis.md#3-limits). **Replayed and synthe
 | Member | TD 3 pair | Contribution |
 |---|---|---|
 | Carl-Edouard AUDUSSEAU | A | Step 1: configuration table, counting rules, call computed by hand; review A (recomputed a decision of Pair B); checked three links of slide 3 |
-| Raphael DEMOUGE | A | _to complete_ |
+| Raphael DEMOUGE | A | Operator A in TD 1: the gpt-oss-120b traces (`td1/traces-A.csv`) that lines 2, 4, 5 and 6 of the Pair A table are costed from, including the C07 timeout |
 | Grégoire LEGROS | B | Step 2: use case, costs of an error and of an abstention, decision; review B (recomputed the tipping point of Pair C) |
-| Mathias COUDER | B | _to complete_ |
+| Mathias COUDER | B | TD 1 checker and merger of `td1/traces-td1.csv`, the trace table of Step 1; TD 2 routing rule, the basis of the Pair B decision; checked `td3/decision.md`; presented the costs at the oral |
 | Thibault ALLORY | C | Step 3: tipping points, Wilson intervals, limits; review C (recomputed line 6 of Pair A); modified case and repository (commits, rebuild checks) |
 | Aurelien PAYEN | C | The three slides (`td3/slides.pptx`); review C; co-author of the TD 3 commits |
 
