@@ -29,7 +29,7 @@ Line 3 (day model alone, 18 / 2 / 0 of 20) carries 4.00 USD of errors per questi
 
 All figures of this table are printed by `python td3/cd_td3.py decision` and read in [configuration-table.csv](configuration-table.csv). Real spend is 0 on every line, with its dated evidence in the column `actual_spend_evidence` (free plans, calls of 2026-10-21; day model replayed).
 
-**Reading.** On this bench the cost of calls is negligible compared with the cost of an error: one wrong figure in 20 costs 2 USD per question, about 10,000 times the price of the calls (0.0002 USD). The decision is therefore driven by the frequency of errors read in the traces, not by the price of the models. Line 5 also has 0 wrong of 20, and its known lower bound (0.00058 USD per question) is above the routing rule's 0.00024 anyway. It is not recommended because the day model cannot be bought: no endpoint serves it on 2026-12-02 (`day-prices.csv`, line 7), so its cost is N/A and the configuration cannot run in production.
+**Reading.** On this bench the cost of calls is negligible compared with the cost of an error: one wrong figure in 20 costs 2 USD per question, about 9,700 times the price of the calls (2 / 0.00020536 = 9,739). The decision is therefore driven by the frequency of errors read in the traces, not by the price of the models. Line 5 also has 0 wrong of 20, and its known lower bound (0.00058 USD per question) is above the routing rule's 0.00024 anyway. It is not recommended because the day model cannot be bought: no endpoint serves it on 2026-12-02 (`day-prices.csv`, line 7), so its cost is N/A and the configuration cannot run in production.
 
 ## 3. Recommended configuration
 

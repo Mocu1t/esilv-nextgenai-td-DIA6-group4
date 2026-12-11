@@ -12,6 +12,8 @@ Figures printed by `python td3/cd_td3.py analysis` (from the repository root). U
 
 Below 0.00068 USD per error, 20b alone is cheaper. Above it, the routing rule is cheaper. An error on a figure shown to a customer costs far more than 0.07 cent, so the routing rule wins for any plausible E. The decision does not depend on our 40 USD assumption.
 
+**With the check on both sides (review B, finding 1).** In the modified case, 20b alone + deterministic check turns its C02 error into an abstention: 0 wrong and 1 abstention of 20, so 0.00020536 + 1/20 x 2 = 0.1002 USD per question, against 0.4001 for the routing rule (0 wrong, 4 abstentions). Both have 0 wrong, so E no longer separates them; with the cost of an abstention A as the moving number, 0.000205363 + A/20 = 0.000149117 + 4A/20 gives **A\* = 0.000375 USD**: 20b + check is cheaper for any realistic A. This supports the next step of [modified-case.md](modified-case.md) (a 20b fallback on F2 once the check is in place), which needs a change to the TD 2 rule. On the 15:30 table the same comparison gives 0.1002 for 20b + check against 0.00024 for routing, so the recommendation there does not change.
+
 A tipping point with a real trade-off appears in the modified case (the 120b withdrawn, see [modified-case.md](modified-case.md)). There, the routing rule abstains on the four F2 questions, and the tipping point against 20b alone is **E\* = 8.00 USD**.
 
 ## 2. Uncertainty: 95 % Wilson interval on 20 questions
