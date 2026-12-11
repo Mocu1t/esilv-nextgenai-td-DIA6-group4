@@ -34,13 +34,13 @@ See [analysis.md, section 3](../td3/analysis.md#3-limits). **Replayed and synthe
 | Member | TD 3 pair | Contribution |
 |---|---|---|
 | Carl-Edouard AUDUSSEAU | A | Step 1: configuration table, counting rules, call computed by hand; review A (recomputed a decision of Pair B); checked three links of slide 3 |
-| Raphael DEMOUGE | A | Absent from the session of 11 December 2026 |
+| Raphael DEMOUGE | A | _to complete_ |
 | Grégoire LEGROS | B | Step 2: use case, costs of an error and of an abstention, decision; review B (recomputed the tipping point of Pair C) |
-| Mathias COUDER | B | Absent from the session of 11 December 2026 |
+| Mathias COUDER | B | _to complete_ |
 | Thibault ALLORY | C | Step 3: tipping points, Wilson intervals, limits; review C (recomputed line 6 of Pair A); modified case and repository (commits, rebuild checks) |
 | Aurelien PAYEN | C | The three slides (`td3/slides.pptx`); review C; co-author of the TD 3 commits |
 
-The four members present worked on the same computer for part of the session, so several commits were pushed from one account (`antfrost-coder`); the author of each review commit is its reviewer.
+Several members worked on the same computer for part of the session, so several commits were pushed from one account (`antfrost-coder`); the author of each review commit is its reviewer.
 
 Coding assistance: `td3/cd_td3.py` and the first drafts of the TD 3 markdown files were written with an AI assistant (Claude). The prompts, as used, are kept in [td3/prompts-en.md](../td3/prompts-en.md).
 
