@@ -11,7 +11,7 @@ Assignment: [enonce-td3-en](https://storage.googleapis.com/docs.g.quanticfactory
 | [modified-case-en.md](modified-case-en.md) | The modified case of the day (unchanged) | given |
 | [cd_td3.py](cd_td3.py) | Computes the table, the decision, the analysis, the vote decisions | A |
 | [traces-td3.csv](traces-td3.csv) | The trace table of TD 3: the 106 attempts of the five scored TD 1 runs plus the 20 day-model lines (`python td3/cd_td3.py traces`) | A |
-| [configuration-table.csv](configuration-table.csv) | The configuration table, six lines. Kept as committed at 15:30 (commit: _hash to record at 15:30_) | A |
+| [configuration-table.csv](configuration-table.csv) | The configuration table, six lines. Kept as committed at 15:30 (commit `3cc1078874ff5e319facc214200bfe8fbcc80338`) | A |
 | [decision.md](decision.md) | Use case, cost of an error and of an abstention, decision | B |
 | [slides.md](slides.md) | The three slides | B |
 | [analysis.md](analysis.md) | Tipping points, Wilson intervals, limits | C |
