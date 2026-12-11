@@ -24,4 +24,10 @@ Commands run from the repository root. Line numbers: `td3/configuration-table.cs
 | 15 | Wilson upper bound, 0 wrong of 20 = 16.1 % | `python td3/cd_td3.py analysis`, "Wilson"; [analysis.md](analysis.md) section 2 | n = 20, z = 1.96, p = 0 |
 | 16 | Risk at the upper bound = 6.45 USD per question | `python td3/cd_td3.py analysis`, "Sensitivity", line 6 | 0.161 x 40 + 0/20 x 2 |
 
-Three links checked by a member of another pair (name, figure #, result): _to fill in before the commit_.
+Three links checked by a member of another pair: **Carl-Edouard AUDUSSEAU (Pair A)**, on commit `94250a1`.
+
+| Figure # | Link followed | Value found | Result |
+|---|---|---|---|
+| 3 | `td3/configuration-table.csv` line 7, column `api_equivalent_per_question_usd_ex_tax` | `6. routing rule of TD 2`, 0.00023954 | found, same value as slide 3 |
+| 8 | `td1/traces-td1.csv` line 132 | cell `groq:openai/gpt-oss-20b:C02`, value 0, reference 590320, verdict `incorrect` | found: the 1 wrong of 20 of gpt-oss-20b alone |
+| 15 | `python td3/cd_td3.py analysis`, section "Wilson" | "0 wrong of 20: 0.0 % to 16.1 %" | found, same value as slide 3 |
