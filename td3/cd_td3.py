@@ -9,6 +9,7 @@ Standard library only. Run from the repository root:
     python td3/cd_td3.py analysis                                # Step 3: tipping points, Wilson intervals
     python td3/cd_td3.py hand                                    # the call computed by hand in td3/README.md
     python td3/cd_td3.py votes                                   # per-question decisions of both quorums
+    python td3/cd_td3.py traces                                  # td3/traces-td3.csv: TD 1 traces + day model
 
 Inputs (exact file names):
     td1/traces-td1.csv           TD 1 traces, every attempt (scored runs only: traces-A/B/C/D-corrected/E)
@@ -23,9 +24,11 @@ Rules applied (assignment TD 3, Step 1, and td1/methode-cout-en.md):
       has an HTTP status, N/A when it has neither status nor counter; it is not a known-usage attempt;
     - API equivalent = (input x input price + output x output price) / 1e6; Groq counts reasoning inside
       tokens_completion, so tokens_reasoning is never added (it is <= tokens_completion on every line);
-    - a missing price or counter is N/A, never 0; a line with any N/A attempt has a N/A total and a labelled
+    - a missing price or counter is N/A, never 0 (a line with no costed attempt has no known subtotal either); a line with any N/A attempt has a N/A total and a labelled
       known subtotal; real spend is a separate column and is never added to the API equivalent;
-    - a member with no value stays in n and does not vote; a quorum abstains when no value reaches k votes.
+    - a member with no value stays in n and does not vote; a quorum abstains when no value reaches k votes;
+    - modified case: the simulated HTTP 404 calls keep the nature of the traces they replace (real), as
+      modified-case-en.md says to start again from the traces; trace_file names them "simulated 404".
 """
 import argparse
 import csv
@@ -50,12 +53,18 @@ SCORED = {M120: "traces-A.csv", M20: "traces-B.csv", NORTH: "traces-C.csv",
 
 # real spend evidence (no call is made today; replay lines are not consumption of the day)
 SPEND_EVIDENCE = {
-    M120: "Groq free tier, personal key (td1/five-model-summary-en.csv, access_used); cost_native empty",
-    M20: "Groq free tier, personal key (td1/five-model-summary-en.csv, access_used); cost_native empty",
-    QWEN: "Groq free tier, personal key (td1/five-model-summary-en.csv, access_used); cost_native empty",
-    NORTH: "OpenRouter :free route, provider.max_price=0; cost_native=0 in traces-C.csv",
-    DOTS: "OpenRouter :free route, provider.max_price=0; cost_native=0 in traces-E.csv",
-    DAY: "replay of the 2026-09-25 pilot run, cost_native=0, :free route; no consumption today",
+    M120: "gpt-oss-120b: Groq free tier, personal key, calls of 2026-10-21 (date_utc in traces-A.csv; "
+          "td1/five-model-summary-en.csv, access_used); cost_native empty",
+    M20: "gpt-oss-20b: Groq free tier, personal key, calls of 2026-10-21 (date_utc in traces-B.csv; "
+         "td1/five-model-summary-en.csv, access_used); cost_native empty",
+    QWEN: "qwen3.8-27b: Groq free tier, personal key, calls of 2026-10-21 (date_utc in traces-D-corrected.csv; "
+          "td1/five-model-summary-en.csv, access_used); cost_native empty",
+    NORTH: "north: OpenRouter :free route with provider.max_price=0, calls of 2026-10-21 "
+           "(date_utc in traces-C.csv); cost_native=0 on every line",
+    DOTS: "dots: OpenRouter :free route with provider.max_price=0, calls of 2026-10-21 "
+          "(date_utc in traces-E.csv); cost_native=0 on every line",
+    DAY: "day model: replay of the 2026-09-25 pilot run (date_utc in td3/traces-day-model.csv), cost_native=0, "
+         ":free route; no consumption today",
 }
 
 # TD 2 routing rule (td2/C-routing/routing-rule.md, section 2; code td2/C-routing/atelier-routage.py)
@@ -122,7 +131,7 @@ def withdraw(attempts, model):
         return attempts
     synthetic = {c: [{"http_status": "404", "error": "HTTP 404: model withdrawn (modified-case-en.md)",
                       "tokens_prompt": "", "tokens_completion": "", "verdict": "not_executed",
-                      "value": "", "nature": "simulation", "_file": "modified-case-en.md (simulated 404)"}]
+                      "value": "", "nature": "real", "_file": "modified-case-en.md (simulated 404)"}]
                  for c in CASES}
     return {**attempts, model: synthetic}
 
@@ -164,7 +173,7 @@ def vote(values, k):
     return best if nb >= k else None
 
 
-def config_line(name, attempts, prices, refs, calls, decide, panel, threshold, limitations):
+def config_line(name, attempts, prices, refs, calls, decide, threshold, limitations):
     """calls: case -> list of models called; decide: case -> decided value or None."""
     tot = dict(attempts=0, access_failures=0, known=0, costed=0, t_in=0, t_out=0, cost=0.0, na=0)
     natures, files, models = set(), set(), set()
@@ -200,17 +209,18 @@ def config_line(name, attempts, prices, refs, calls, decide, panel, threshold, l
     assert right + wrong + abst == N, name
     complete = tot["na"] == 0
     ms = sorted(models)
-    nat = sorted(n for n in natures if n != "simulation")
+    nat = sorted(natures)
     return {
         "configuration": name, "panel": " + ".join(ms), "threshold": threshold,
-        "nature": " + ".join(nat) if nat else "simulation",
+        "nature": " + ".join(nat),
         "attempts": tot["attempts"], "access_failures": tot["access_failures"],
         "known_usage_attempts": tot["known"], "costed_attempts": tot["costed"],
         "input_tokens": tot["t_in"], "output_tokens": tot["t_out"],
         "api_equivalent_usd_ex_tax": f"{tot['cost']:.6f}" if complete else "N/A",
-        "known_subtotal_usd_ex_tax": "" if complete else
+        "known_subtotal_usd_ex_tax": "" if complete else (
+            f"N/A (no costed attempt, coverage 0/{tot['known']} known-usage attempts)" if tot["costed"] == 0 else
             f"{tot['cost']:.6f} (known subtotal, coverage {tot['costed']}/{tot['known']} known-usage attempts; "
-            f"{tot['na']} attempt(s) N/A)",
+            f"{tot['na']} attempt(s) N/A)"),
         "api_equivalent_per_question_usd_ex_tax": f"{tot['cost'] / N:.8f}" if complete else "N/A",
         "actual_spend_usd_ex_tax": "0",
         "actual_spend_evidence": " | ".join(SPEND_EVIDENCE[m] for m in ms),
@@ -219,7 +229,7 @@ def config_line(name, attempts, prices, refs, calls, decide, panel, threshold, l
         "price_source": " | ".join(f"{m}: {prices[m]['route']} ({prices[m]['source']})" for m in ms),
         "trace_file": " | ".join(sorted(files)),
         "limitations": limitations,
-        "_cost": tot["cost"] if complete else None, "_known": tot["cost"],
+        "_cost": tot["cost"] if complete else None, "_known": tot["cost"] if tot["costed"] else None,
     }
 
 
@@ -234,7 +244,7 @@ def build_table(withdrawn=None):
 
     def single(name, m, lim):
         lines.append(config_line(name, att, prices, refs, {c: [m] for c in CASES}, lambda c: val[m][c],
-                                 m, "1-of-1", lim + ("" if m != withdrawn else wd)))
+                                 "1-of-1", lim + ("" if m != withdrawn else wd)))
 
     single("1. gpt-oss-20b alone", M20, common)
     single("2. gpt-oss-120b alone", M120,
@@ -245,11 +255,12 @@ def build_table(withdrawn=None):
                     "no paid route and no endpoint serves this model on 2026-12-02: cost N/A, not deployable")
     for name, panel, lim in [
         ("4. 2-of-3 quorum of TD 2", [M120, NORTH, QWEN],
-         "north has no documented paid price: N/A; qwen: 5 HTTP 429 (cost 0), C20 no value"),
+         "north has no documented paid price: N/A; qwen: 6 HTTP 429 (C16-C19 once, C20 twice; cost 0), "
+         "C20 no value" + ("" if withdrawn == M120 else "; C07 timeout of 120b: N/A")),
         ("5. 2-of-3 quorum of the day", [M120, M20, DAY],
          "day model: no price, no endpoint (N/A, replay)" + ("" if withdrawn == M120 else "; C07 timeout of 120b: N/A"))]:
         lines.append(config_line(name, att, prices, refs, {c: panel for c in CASES},
-                                 lambda c, p=panel: vote([val[m][c] for m in p], 2), " + ".join(panel), "2-of-3",
+                                 lambda c, p=panel: vote([val[m][c] for m in p], 2), "2-of-3",
                                  common + "; " + lim + (wd if withdrawn in panel else "")))
 
     # 6. routing rule: first model of the family; if it is unavailable, next eligible free model, else abstain
@@ -266,11 +277,13 @@ def build_table(withdrawn=None):
         if decided[c] is None and withdrawn:
             notes.append(c)
     lim6 = common + "; rule fitted on these same TD 1 traces (in-sample)"
+    if not withdrawn:
+        lim6 += "; complete: the rule sends C07 to gpt-oss-20b, never to the 120b whose C07 first attempt timed out"
     if withdrawn:
         lim6 += (f"; {withdrawn} withdrawn: F2 has no eligible free fallback, the 120b refill and paid route "
                  f"are gone (404), so the rule abstains on {', '.join(notes)}")
     lines.append(config_line("6. routing rule of TD 2", att, prices, refs, calls, lambda c: decided[c],
-                             "per family: F1/F2b/F3/F4 gpt-oss-20b, F2 gpt-oss-120b", "1 model per question", lim6))
+                             "1 model per question", lim6))
     if withdrawn:
         for ln in lines:
             ln["configuration"] += " (modified case)"
@@ -309,8 +322,10 @@ def cmd_decision(args):
         calls, risk, tot = total_per_question(ln, e, a)
         cs = "N/A" if calls is None else f"{calls:.8f}"
         ts = "N/A" if tot is None else f"{tot:.6f}"
-        if calls is None:
-            ts += f" (known subtotal {ln['_known'] / N:.8f}/q + risk {risk:.4f})"
+        if calls is None and ln["_known"] is not None:
+            ts += f" (at least: known call subtotal {ln['_known'] / N:.8f}/q + risk {risk:.4f})"
+        elif calls is None:
+            ts += f" (no costed call; risk part {risk:.4f})"
         print(f"{ln['configuration']:58} {ln['correct']:>5}/{ln['incorrect']}/{ln['abstentions']:<9} "
               f"{cs:>16} {risk:>14.6f} {ts}")
 
@@ -366,6 +381,22 @@ def cmd_hand(_args):
           f"inside tokens_completion)")
 
 
+def cmd_traces(_args):
+    """td3/traces-td3.csv: the scored TD 1 traces plus the 20 day-model lines (one trace table, Step 1)."""
+    by_file = set(SCORED.values())
+    rows = [r for r in read_csv(TRACES_TD1) if r["source_file"] in by_file]
+    for r in read_csv(DAY_TRACES):
+        r["source_file"] = "td3/traces-day-model.csv"
+        rows.append(r)
+    out = ROOT / "td3" / "traces-td3.csv"
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"written: {out.relative_to(ROOT)} ({len(rows)} attempts: "
+          f"{len(rows) - 20} scored TD 1 + 20 day model)")
+
+
 def cmd_votes(args):
     _, _, val, refs = build_table(args.withdrawn)
     short = {M120: "120b", M20: "20b", NORTH: "north", QWEN: "qwen", DAY: "day"}
@@ -382,7 +413,7 @@ def cmd_votes(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["table", "decision", "analysis", "hand", "votes"])
+    ap.add_argument("command", choices=["table", "decision", "analysis", "hand", "votes", "traces"])
     ap.add_argument("--withdrawn", default=None, help="model id withdrawn (modified case), e.g. openai/gpt-oss-120b")
     ap.add_argument("--out", default=None)
     ap.add_argument("--error-cost", type=float, default=40.0, help="USD per wrong figure (td3/decision.md)")
@@ -401,7 +432,8 @@ def main():
                   f"R/W/A {ln['correct']}/{ln['incorrect']}/{ln['abstentions']}")
         print(f"written: {out.relative_to(ROOT)}")
     else:
-        {"decision": cmd_decision, "analysis": cmd_analysis, "hand": cmd_hand, "votes": cmd_votes}[args.command](args)
+        {"decision": cmd_decision, "analysis": cmd_analysis, "hand": cmd_hand, "votes": cmd_votes,
+         "traces": cmd_traces}[args.command](args)
 
 
 if __name__ == "__main__":

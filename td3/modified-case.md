@@ -2,7 +2,7 @@
 
 **The fact** ([modified-case-en.md](modified-case-en.md), Friday 11/12/2026): the provider has withdrawn `openai/gpt-oss-120b`. Every call fails with HTTP 404, with no answer, no token and no cost. Prices of the day and the other models are unchanged. Our sub-group used this model in TD 1 (operator A), so it is the withdrawn model itself.
 
-How we apply it: one refused call (HTTP 404) per question sent to the 120b. It counts in `attempts` and `access_failures`, not in `known_usage_attempts`, and costs 0 because it has an HTTP status. The 404 lines are **simulated** from the case, with no network call. The quorums keep n = 3 and k = 2, and the 120b gives no vote. The routing rule applies its own fallback.
+How we apply it: one refused call (HTTP 404) per question sent to the 120b. It counts in `attempts` and `access_failures`, not in `known_usage_attempts`, and costs 0 because it has an HTTP status. The 404 lines are **simulated** from the case, with no network call. In the column `nature` they keep the value of the traces they replace (`real`), since the case says to start again from the traces; `trace_file` names them "modified-case-en.md (simulated 404)" and `limitations` says so on each line concerned. The quorums keep n = 3 and k = 2, and the 120b gives no vote. The routing rule applies its own fallback.
 
 Rebuild: `python td3/cd_td3.py table --withdrawn openai/gpt-oss-120b`, `python td3/cd_td3.py votes --withdrawn openai/gpt-oss-120b`, `python td3/cd_td3.py decision --withdrawn openai/gpt-oss-120b`. The 15:30 table [configuration-table.csv](configuration-table.csv) is left unchanged.
 
@@ -24,10 +24,14 @@ Rebuild: `python td3/cd_td3.py table --withdrawn openai/gpt-oss-120b`, `python t
 | 1. gpt-oss-20b alone | 19 / 1 / 0 of 20 | 0.00020536 | 1/20 x 40 = 2.00 | **2.0002 USD** |
 | 2. gpt-oss-120b alone | 0 / 0 / 20 of 20 | 0 | 20/20 x 2 = 2.00 | **2.0000 USD** (answers nothing) |
 | 4. 2-of-3 quorum of TD 2 | 10 / 1 / 9 of 20 | N/A (known subtotal 0.00101212) | 2.00 + 0.90 = 2.90 | **N/A** (at least 2.9010) |
-| 5. 2-of-3 quorum of the day | 17 / 0 / 3 of 20 | N/A (day model has no price) | 3/20 x 2 = 0.30 | **N/A**, and not deployable |
+| 5. 2-of-3 quorum of the day | 17 / 0 / 3 of 20 | N/A (day model has no price; known subtotal 0.00020536) | 3/20 x 2 = 0.30 | **N/A** (at least 0.3002), and not deployable |
 | 6. Routing rule of TD 2 | 16 / 0 / 4 of 20 | 0.00014912 | 4/20 x 2 = 0.40 | **0.4001 USD** |
 
-**Recommended: still the routing rule of TD 2 (line 6), with the deterministic check before display on every question.** On F2 (C02, C08, C09, C11), the rule's fallback applies. No other free model was 100 % on F2, and the 120b refill and paid route no longer exist (404), so the rule **abstains**: the question goes to an analyst (2 USD). The rule never falls back to gpt-oss-20b on F2, because the 20b was wrong there (C02). The check covers every model that answers: gpt-oss-20b on F1, F2b, F3 and F4.
+Line 5's lower bound (0.3002 USD) is **below** the routing rule's 0.4001 USD: on these figures the day quorum would be cheaper. It is excluded only because it cannot run: no endpoint serves the day model (`day-prices.csv`, line 7), so its calls cannot be bought and its total stays N/A. Line 3 (day model alone) has no costed call at all: N/A, with 2 wrong of 20 (4.00 USD of errors per question).
+
+Every figure of this decision is read in [modified-case-table.csv](modified-case-table.csv) and printed by `python td3/cd_td3.py decision --withdrawn openai/gpt-oss-120b`.
+
+**Recommended: still the routing rule of TD 2 (line 6), with the deterministic check before display on every question** (it replaces the TD 2 quorum on F1/F3 for a customer figure, as stated in [decision.md](decision.md), section 3). On F2 (C02, C08, C09, C11), the rule's fallback applies. No other free model was 100 % on F2, and the 120b refill and paid route no longer exist (404), so the rule **abstains**: the question goes to an analyst (2 USD). The rule never falls back to gpt-oss-20b on F2, because the 20b was wrong there (C02). The check covers every model that answers: gpt-oss-20b on F1, F2b, F3 and F4.
 
 The tipping point against 20b alone is now real. 0.00020536 + 1/20 x E = 0.00014912 + 4/20 x 2 gives **E\* = 8.00 USD**. Below 8 USD per error, 20b alone would be cheaper (it answers C02 wrong instead of abstaining on four questions). With E = 40 USD, routing stays cheaper. For a customer figure, 20b alone has no check, so it is not acceptable anyway.
 

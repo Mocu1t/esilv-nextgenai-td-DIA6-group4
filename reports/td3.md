@@ -6,7 +6,7 @@ Sub-group DIA6 - Group 4. Session of 11 December 2026. Entry point: [td3/README.
 
 | Step | Pair | Status | Files |
 |---|---|---|---|
-| 1. Configuration table, six lines, one call by hand | A | Done | [configuration-table.csv](../td3/configuration-table.csv), [cd_td3.py](../td3/cd_td3.py), [README.md](../td3/README.md) |
+| 1. Configuration table, six lines, one call by hand, trace table with the day model | A | Done | [configuration-table.csv](../td3/configuration-table.csv), [traces-td3.csv](../td3/traces-td3.csv), [cd_td3.py](../td3/cd_td3.py), [README.md](../td3/README.md) |
 | 2. Use case, decision, three slides | B | Done | [decision.md](../td3/decision.md), [slides.md](../td3/slides.md) |
 | 3. Tipping point, Wilson interval, limits | C | Done | [analysis.md](../td3/analysis.md) |
 | 4. Cross-reviews and 15:30 commit | all | _to complete_ | [review-A.md](../td3/review-A.md), [review-B.md](../td3/review-B.md), [review-C.md](../td3/review-C.md) |
@@ -16,7 +16,7 @@ Sub-group DIA6 - Group 4. Session of 11 December 2026. Entry point: [td3/README.
 ## 2. Results
 
 - **Table** (20 questions, day prices of 2026-12-02): only two lines are fully costed, gpt-oss-20b alone (0.00020536 USD per question, 19 right of 20) and the routing rule (0.00023954 USD per question, 20 right of 20). The other four are N/A, each for a documented reason: the C07 timeout of the 120b, no paid route for north, no endpoint for the day model. Real spend is 0 everywhere (free tiers), in its own column.
-- **Decision** (figure shown to the customer, E = 40 USD, A = 2 USD, group assumptions): routing rule + deterministic check before display, 0.00024 USD per question. The cost of an error dominates the cost of calls by four orders of magnitude.
+- **Decision** (figure shown to the customer, E = 40 USD, A = 2 USD, group assumptions): TD 2 routing rule + deterministic check before display on every question (replacing the TD 2 quorum on F1/F3), 0.00024 USD per question. The cost of an error dominates the cost of calls by four orders of magnitude.
 - **Modified case**: the rule abstains on the four F2 questions. The cost of the withdrawal is +0.40 USD per question, and the tipping point against 20b alone rises to 8.00 USD.
 
 ## 3. Observed causes and hypotheses
@@ -40,7 +40,7 @@ See [analysis.md, section 3](../td3/analysis.md#3-limits). **Replayed and synthe
 | Thibault ALLORY | _to fill in_ | |
 | Mathias COUDER | _to fill in_ | |
 
-Coding assistance: `td3/cd_td3.py` and the first drafts of the TD 3 markdown files were written with an AI assistant (Claude). The prompt is kept in [td2/prompts-en.md](../td2/prompts-en.md) _(add it there or in a td3/prompts-en.md)_.
+Coding assistance: `td3/cd_td3.py` and the first drafts of the TD 3 markdown files were written with an AI assistant (Claude). The prompts, as used, are kept in [td3/prompts-en.md](../td3/prompts-en.md).
 
 ## 6. Next steps
 

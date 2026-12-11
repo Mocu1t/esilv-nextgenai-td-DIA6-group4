@@ -51,11 +51,11 @@ Sources: `python td3/cd_td3.py votes`; `td2/B-consensus/shared-wrong-values.md`.
 
 **Use case:** revenue figure shown to a partner in a B2B portal. **Error = 40 USD** (dispute handling + goodwill), **abstention = 2 USD** (analyst answers by hand). These are group assumptions, not validated by a business.
 
-**Configuration:** F2 (age on a reference date) to gpt-oss-120b; F1, F2b, F3, F4 to gpt-oss-20b. Before display, the value is compared with the validated SQL template of the family. If they disagree, the figure is not shown (abstention).
+**Configuration:** F2 (age on a reference date) to gpt-oss-120b; F1, F2b, F3, F4 to gpt-oss-20b (TD 2 choice of model). Before display, the value is compared with the validated SQL template of the family. If they disagree, the figure is not shown (abstention). **Change to the TD 2 rule:** this check replaces the TD 2 2-of-3 quorum on F1/F3 for a customer figure (the quorum reached a wrong consensus on C09).
 
 | Per question (USD ex tax) | API equivalent | Real spend | Right / wrong / none | Total with E and A |
 |---|---:|---:|---|---:|
-| **Routing rule (recommended)** | **0.00023954** | **0** (free tier) | 20 / 0 / 0 of 20 | **0.00024** |
+| **Routing rule (recommended)** | **0.00023954** | **0** (free tier, 2026-10-21) | 20 / 0 / 0 of 20 | **0.00024** |
 | gpt-oss-20b alone | 0.00020536 | 0 | 19 / 1 / 0 of 20 | 2.0002 |
 | 2-of-3 quorum of TD 2 | N/A (north unpriced) | 0 | 17 / 1 / 2 of 20 | N/A (at least 2.20) |
 
