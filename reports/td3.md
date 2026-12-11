@@ -1,6 +1,6 @@
 # TD 3 report
 
-Sub-group DIA6 - Group 4. Session of 11 December 2026. Entry point: [td3/README.md](../td3/README.md). **Draft started during the session; to finish before Sunday 13/12/2026, 23:59.**
+Sub-group DIA6 - Group 4. Session of 11 December 2026. Entry point: [td3/README.md](../td3/README.md). **Version of the 15:30 commit; to finish before Sunday 13/12/2026, 23:59.**
 
 ## 1. Work attempted and completed
 
@@ -9,9 +9,9 @@ Sub-group DIA6 - Group 4. Session of 11 December 2026. Entry point: [td3/README.
 | 1. Configuration table, six lines, one call by hand, trace table with the day model | A | Done | [configuration-table.csv](../td3/configuration-table.csv), [traces-td3.csv](../td3/traces-td3.csv), [cd_td3.py](../td3/cd_td3.py), [README.md](../td3/README.md) |
 | 2. Use case, decision, three slides | B | Done | [decision.md](../td3/decision.md), [slides.md](../td3/slides.md) |
 | 3. Tipping point, Wilson interval, limits | C | Done | [analysis.md](../td3/analysis.md) |
-| 4. Cross-reviews and 15:30 commit | all | _to complete_ | [review-A.md](../td3/review-A.md), [review-B.md](../td3/review-B.md), [review-C.md](../td3/review-C.md) |
+| 4. Cross-reviews and 15:30 commit | all | Done: Pair A recomputed a decision of Pair B, Pair B the tipping point of Pair C, Pair C a cost line of Pair A; one commit before the reviews (`58550df`) and one after (`94250a1`) | [review-A.md](../td3/review-A.md), [review-B.md](../td3/review-B.md), [review-C.md](../td3/review-C.md) |
 | 5. Modified case (gpt-oss-120b withdrawn) | all | Done | [modified-case.md](../td3/modified-case.md), [modified-case-table.csv](../td3/modified-case-table.csv) |
-| 6. Figure-to-evidence links | all | Done, three links to be checked by another pair | [slide3-sources.md](../td3/slide3-sources.md) |
+| 6. Figure-to-evidence links | all | Done; three links (figures 3, 8, 15) checked by Carl-Edouard AUDUSSEAU (Pair A) | [slide3-sources.md](../td3/slide3-sources.md) |
 
 ## 2. Results
 
@@ -33,12 +33,14 @@ See [analysis.md, section 3](../td3/analysis.md#3-limits). **Replayed and synthe
 
 | Member | TD 3 pair | Contribution |
 |---|---|---|
-| Raphael DEMOUGE | _to fill in_ | |
-| Carl-Edouard AUDUSSEAU | _to fill in_ | |
-| Grégoire LEGROS | _to fill in_ | |
-| Aurelien PAYEN | _to fill in_ | |
-| Thibault ALLORY | _to fill in_ | |
-| Mathias COUDER | _to fill in_ | |
+| Carl-Edouard AUDUSSEAU | A | Step 1: configuration table, counting rules, call computed by hand; review A (recomputed a decision of Pair B); checked three links of slide 3 |
+| Raphael DEMOUGE | A | Absent from the session of 11 December 2026 |
+| Grégoire LEGROS | B | Step 2: use case, costs of an error and of an abstention, decision; review B (recomputed the tipping point of Pair C) |
+| Mathias COUDER | B | Absent from the session of 11 December 2026 |
+| Thibault ALLORY | C | Step 3: tipping points, Wilson intervals, limits; review C (recomputed line 6 of Pair A); modified case and repository (commits, rebuild checks) |
+| Aurelien PAYEN | C | The three slides (`td3/slides.pptx`); review C; co-author of the TD 3 commits |
+
+The four members present worked on the same computer for part of the session, so several commits were pushed from one account (`antfrost-coder`); the author of each review commit is its reviewer.
 
 Coding assistance: `td3/cd_td3.py` and the first drafts of the TD 3 markdown files were written with an AI assistant (Claude). The prompts, as used, are kept in [td3/prompts-en.md](../td3/prompts-en.md).
 
