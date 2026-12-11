@@ -238,6 +238,7 @@ def build_table(withdrawn=None):
 
     single("1. gpt-oss-20b alone", M20, common)
     single("2. gpt-oss-120b alone", M120,
+           common if withdrawn == M120 else
            common + "; C07 first attempt = timeout after 45 s, no status and no counter: cost N/A")
     single("3. day model alone (ling-3.0-flash-sante:free)", DAY,
            common + "; replay of the 2026-09-25 pilot run, not consumption of the day; "
@@ -246,7 +247,7 @@ def build_table(withdrawn=None):
         ("4. 2-of-3 quorum of TD 2", [M120, NORTH, QWEN],
          "north has no documented paid price: N/A; qwen: 5 HTTP 429 (cost 0), C20 no value"),
         ("5. 2-of-3 quorum of the day", [M120, M20, DAY],
-         "day model: no price, no endpoint (N/A, replay); C07 timeout of 120b: N/A")]:
+         "day model: no price, no endpoint (N/A, replay)" + ("" if withdrawn == M120 else "; C07 timeout of 120b: N/A"))]:
         lines.append(config_line(name, att, prices, refs, {c: panel for c in CASES},
                                  lambda c, p=panel: vote([val[m][c] for m in p], 2), " + ".join(panel), "2-of-3",
                                  common + "; " + lim + (wd if withdrawn in panel else "")))
@@ -278,7 +279,7 @@ def build_table(withdrawn=None):
 
 def write_table(lines, path):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         w.writerows(lines)
 
